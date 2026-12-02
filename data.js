@@ -197,16 +197,23 @@ const skills = [
         ]
     },
     {
-        category: { fr: 'Frameworks & CMS', en: 'Frameworks & CMS' },
+        category: { fr: 'Back-end', en: 'Back-end' },
         items: [
+            { name: 'Spring Boot', icon: 'devicon-spring-plain' },
             { name: 'Laravel', icon: 'devicon-laravel-plain' },
             { name: 'Django', icon: 'devicon-django-plain' },
             { name: 'FastAPI', icon: 'devicon-fastapi-plain' },
-            { name: 'Spring Boot', icon: 'devicon-spring-plain' },
             { name: '.NET', icon: 'devicon-dot-net-plain' },
+            { name: 'Node.js', icon: 'fab fa-node-js' },
+            { name: 'JWT', icon: 'devicon-jwt-plain' }
+        ]
+    },
+    {
+        category: { fr: 'Front-end & mobile', en: 'Front-end & mobile' },
+        items: [
             { name: 'React', icon: 'fab fa-react' },
             { name: 'Vue.js', icon: 'fab fa-vuejs' },
-            { name: 'Node.js', icon: 'fab fa-node-js' },
+            { name: 'Vite', icon: 'devicon-vitejs-plain' },
             { name: 'SwiftUI', icon: 'devicon-swift-plain' },
             { name: 'WordPress', icon: 'fab fa-wordpress' },
             { name: 'Gravity Forms', icon: 'fas fa-clipboard-list' }
@@ -216,11 +223,12 @@ const skills = [
         category: { fr: 'Bases de données', en: 'Databases' },
         items: [
             { name: 'PostgreSQL', icon: 'devicon-postgresql-plain' },
+            { name: 'MySQL', icon: 'devicon-mysql-plain' },
             { name: 'MongoDB', icon: 'devicon-mongodb-plain' }
         ]
     },
     {
-        category: { fr: 'DevOps & Cloud', en: 'DevOps & Cloud' },
+        category: { fr: 'DevOps & outils', en: 'DevOps & tools' },
         items: [
             { name: 'Docker', icon: 'fab fa-docker' },
             { name: 'Kubernetes', icon: 'devicon-kubernetes-plain' },
@@ -228,17 +236,29 @@ const skills = [
             { name: 'GitLab', icon: 'fab fa-gitlab' },
             { name: 'CI/CD', icon: 'fas fa-sync-alt' },
             { name: 'Azure', icon: 'devicon-azure-plain' },
-            { name: 'Gotenberg', icon: 'fas fa-file-pdf' },
-            { name: 'pytest', icon: 'devicon-pytest-plain' }
+            { name: 'pytest', icon: 'devicon-pytest-plain' },
+            { name: 'Gotenberg', icon: 'fas fa-file-pdf' }
         ]
     },
     {
-        category: { fr: 'IA', en: 'AI' },
+        category: { fr: 'Temps réel & IoT', en: 'Real-time & IoT' },
+        items: [
+            { name: 'WebSocket', icon: 'fas fa-bolt' },
+            { name: 'MQTT', icon: 'fas fa-tower-broadcast' },
+            { name: 'Raspberry Pi', icon: 'devicon-raspberrypi-line' }
+        ]
+    },
+    {
+        category: { fr: 'IA & data', en: 'AI & data' },
         items: [
             { name: 'MCP', icon: 'fas fa-plug' },
             { name: { fr: 'Agents IA', en: 'AI agents' }, icon: 'fas fa-robot' },
             { name: 'Ollama', icon: 'fas fa-microchip' },
-            { name: { fr: 'Q-learning (apprentissage par renforcement)', en: 'Q-learning (reinforcement learning)' }, icon: 'fas fa-brain' }
+            { name: 'Q-learning', icon: 'fas fa-brain' },
+            { name: { fr: 'Régression & perceptron', en: 'Regression & perceptron' }, icon: 'fas fa-chart-line' },
+            { name: 'NumPy', icon: 'devicon-numpy-plain' },
+            { name: 'pandas', icon: 'devicon-pandas-plain' },
+            { name: 'Matplotlib', icon: 'devicon-matplotlib-plain' }
         ]
     }
 ];
