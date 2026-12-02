@@ -100,10 +100,73 @@ function applyTranslations(lang) {
     });
 }
 
+// Rendu des projets et expériences à partir de data.js
+const tr = (value, lang) => (typeof value === 'string' ? value : value[lang]);
+const t = (key, lang) => translations[lang][key] || key;
+
+function el(tag, props = {}, children = []) {
+    const node = document.createElement(tag);
+    Object.assign(node, props);
+    node.append(...children);
+    return node;
+}
+
+function projectField(icon, labelKey, value, lang, className) {
+    return el('p', className ? { className } : {}, [
+        el('i', { className: `fas ${icon}` }), ` ${t(labelKey, lang)} : ${value}`
+    ]);
+}
+
+function renderProjects(lang) {
+    const list = document.querySelector('#projects-list');
+    list.replaceChildren(...projects.map(p => {
+        const li = el('li');
+        li.dataset.tech = p.tech.join('|').toLowerCase();
+        if (p.img) {
+            const img = el('div', { className: 'project-img' });
+            img.style.backgroundImage = `url('${p.img}')`;
+            li.append(img);
+        }
+        li.append(
+            el('h2', { textContent: tr(p.title, lang) }),
+            el('h3', { textContent: tr(p.desc, lang) }),
+            projectField('fa-calendar-alt', 'dates', tr(p.date, lang), lang),
+            projectField('fa-layer-group', 'type_label', t(`type_${p.type}`, lang), lang),
+            projectField('fa-wrench', 'technologies_label', p.tech.join(', '), lang, 'tech'),
+            projectField('fa-briefcase', 'context_label', t(`ctx_${p.context}`, lang), lang),
+            projectField('fa-check-circle', 'state_label', t(`state_${p.state}`, lang), lang)
+        );
+        if (p.unavailable) {
+            li.append(el('p', { className: 'project-note', textContent: t('project_unavailable', lang) }));
+        }
+        if (p.link) {
+            const a = el('a', { href: p.link, textContent: t('see_project', lang) });
+            if (p.download) a.setAttribute('download', '');
+            else { a.target = '_blank'; a.rel = 'noopener'; }
+            li.append(a);
+        }
+        return li;
+    }));
+}
+
+function renderExperiences(lang) {
+    const list = document.querySelector('#experiences-list');
+    list.replaceChildren(...experiences.map(x => el('li', {}, [
+        el('h2', { textContent: x.company }),
+        el('p', { className: 'job', textContent: tr(x.job, lang) }),
+        el('p', { className: 'location', textContent: x.location }),
+        el('p', { className: 'date', textContent: tr(x.date, lang) }),
+        ...x.tasks.map(task => el('p', { textContent: tr(task, lang) }))
+    ])));
+}
+
 function changeLang(lang) {
     document.documentElement.lang = lang;
     localStorage.setItem('preferredLang', lang);
     applyTranslations(lang);
+    renderProjects(lang);
+    renderExperiences(lang);
+    applyFilter();
 
     // Basculer la classe active
     if (langFRButton) langFRButton.classList.toggle('active', lang === 'fr');
@@ -134,33 +197,25 @@ nav.querySelectorAll('button').forEach(btn => {
     });
 });
 
+// Filtrer le portfolio par technologie
+const filterSelect = document.querySelector('#filter-tech');
+
+function applyFilter() {
+    const selectedTech = filterSelect.value.toLowerCase();
+    document.querySelectorAll('#projects-list li').forEach(item => {
+        const techs = item.dataset.tech.split('|');
+        item.hidden = selectedTech !== 'all' && !techs.includes(selectedTech);
+    });
+}
+
+filterSelect.addEventListener('change', applyFilter);
+
 // Initialiser la langue au chargement
 const savedLang = localStorage.getItem('preferredLang') || 'fr';
 changeLang(savedLang);
 
 if (langFRButton) langFRButton.addEventListener('click', () => changeLang('fr'));
 if (langENButton) langENButton.addEventListener('click', () => changeLang('en'));
-
-// Filtrer le portfolio par technologie
-const filterSelect = document.querySelector('#filter-tech');
-const portfolioItems = document.querySelectorAll('#Portfolio ul li');
-
-filterSelect.addEventListener('change', (e) => {
-    const selectedTech = e.target.value;
-
-    portfolioItems.forEach(item => {
-        const techParagraph = item.querySelector('p.tech');
-        const techText = techParagraph.textContent.toLowerCase();
-
-        if (selectedTech === 'all') {
-            item.style.display = 'grid';
-        } else if (techText.includes(selectedTech.toLowerCase())) {
-            item.style.display = 'grid';
-        } else {
-            item.style.display = 'none';
-        }
-    });
-});
 
 // Animation des barres de compétences au scroll
 const skillsSection = document.querySelector('.skills');
