@@ -9,6 +9,10 @@ let currentTxt = 'Développeur'; // Variable globale pour le texte
 const typingDelay = 120;
 const pauseAfter = 800;
 
+// Respecte le réglage système "réduire les animations"
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
+
 function startTypingAnimation(text) {
     // Si on fournit un nouveau texte, on met à jour la variable globale
     if (text) currentTxt = text;
@@ -17,6 +21,14 @@ function startTypingAnimation(text) {
     if (typingTimeout) clearTimeout(typingTimeout);
 
     if (!h2header) return;
+
+    // Les lecteurs d'écran lisent le mot complet plutôt que chaque lettre
+    h2header.setAttribute('aria-label', currentTxt);
+
+    if (reduceMotion) {
+        h2header.textContent = currentTxt;
+        return;
+    }
 
     function typeForward(i = 0) {
         h2header.textContent = currentTxt.slice(0, i);
@@ -50,13 +62,13 @@ if (h2header) {
 
 // Gérer le scroll sur le click de la flèche
 buttonScroll.addEventListener('click', _ => {
-    document.querySelector('#Moi').scrollIntoView({ behavior: 'smooth' });
+    document.querySelector('#Moi').scrollIntoView({ behavior: scrollBehavior });
 });
 
 // Gère les clics dans la navigation
 nav.querySelectorAll('button[data-target]').forEach(button => {
     button.addEventListener('click', () => {
-        document.querySelector(button.dataset.target).scrollIntoView({ behavior: 'smooth' });
+        document.querySelector(button.dataset.target).scrollIntoView({ behavior: scrollBehavior });
     });
 });
 
@@ -158,6 +170,8 @@ function renderProjects(lang) {
         }
         if (p.link) {
             const a = el('a', { href: p.link, textContent: t('see_project', lang) });
+            // Nom accessible unique : "Voir le projet – Pilot" plutôt que 12 liens identiques
+            a.setAttribute('aria-label', `${t('see_project', lang)} – ${tr(p.title, lang)}`);
             if (p.download) a.setAttribute('download', '');
             else { a.target = '_blank'; a.rel = 'noopener'; }
             li.append(a);
@@ -187,8 +201,14 @@ function changeLang(lang) {
     applyFilter();
 
     // Basculer la classe active
-    if (langFRButton) langFRButton.classList.toggle('active', lang === 'fr');
-    if (langENButton) langENButton.classList.toggle('active', lang === 'en');
+    if (langFRButton) {
+        langFRButton.classList.toggle('active', lang === 'fr');
+        langFRButton.setAttribute('aria-pressed', lang === 'fr');
+    }
+    if (langENButton) {
+        langENButton.classList.toggle('active', lang === 'en');
+        langENButton.setAttribute('aria-pressed', lang === 'en');
+    }
 
     // Mettre à jour l'animation de texte
     if (translations[lang] && translations[lang]['subtitle']) {
@@ -198,20 +218,19 @@ function changeLang(lang) {
 
 // Menu burger (mobile)
 const hamburger = document.querySelector('.hamburger');
-const navUl = document.querySelector('nav ul');
+function setMenuOpen(open) {
+    nav.classList.toggle('open', open);
+    if (hamburger) hamburger.setAttribute('aria-expanded', open);
+}
 
 if (hamburger) {
-    hamburger.addEventListener('click', () => {
-        nav.classList.toggle('open');
-    });
+    hamburger.addEventListener('click', () => setMenuOpen(!nav.classList.contains('open')));
 }
 
 // Fermer le menu burger (mobile) quand on clique sur un lien
 nav.querySelectorAll('ul button, ul a').forEach(btn => {
     btn.addEventListener('click', () => {
-        if (nav.classList.contains('open')) {
-            nav.classList.remove('open');
-        }
+        if (nav.classList.contains('open')) setMenuOpen(false);
     });
 });
 

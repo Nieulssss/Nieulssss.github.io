@@ -11,7 +11,23 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/css/flag-icons.min.css">
-    <title>Portfolio</title>
+    <title>Niels Stiefvater – Développeur</title>
+    <meta name="description"
+        content="Portfolio de Niels Stiefvater, développeur en alternance et étudiant en 3ème année de BUT Informatique à l'IUT d'Annecy : projets web, API, applications et expériences.">
+    <meta name="author" content="Niels Stiefvater">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="canonical" href="https://nieulssss.github.io/">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+    <!-- Aperçu lors du partage (LinkedIn, Discord, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nieulssss.github.io/">
+    <meta property="og:title" content="Niels Stiefvater – Développeur">
+    <meta property="og:description"
+        content="Développeur en alternance, étudiant en BUT Informatique à Annecy. Projets web, API et applications.">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta name="twitter:card" content="summary">
 </head>
 
 <body>
@@ -19,19 +35,19 @@
         <h1>Niels STIEFVATER</h1>
         <h2 data-i18n="subtitle">Développeur</h2>
         <div class="fleche">
-            <button class="scroll">
+            <button class="scroll" aria-label="Aller à la section À propos">
                 <span></span>
             </button>
         </div>
     </header>
 
     <nav>
-        <button class="hamburger" aria-label="Menu">
+        <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
             <span></span>
             <span></span>
             <span></span>
         </button>
-        <ul>
+        <ul id="nav-menu">
             <li><button data-target="#Moi" data-i18n="about">A propos de moi</button></li>
             <li><button data-target="#Portfolio" data-i18n="portfolio">Portfolio</button></li>
             <li><button data-target="#Parcours" data-i18n="education">Parcours</button></li>
@@ -55,12 +71,12 @@
                 <p><i class="fas fa-home"></i><span data-i18n="home">Saint-Claude (39), France</span></p>
                 <p><i class="fas fa-map-marker-alt"></i><span data-i18n="city">Annecy (74), France</span></p>
                 <div class="social-buttons">
-                    <a href="https://www.linkedin.com/in/niels-stiefvater/" target="_blank"
+                    <a href="https://www.linkedin.com/in/niels-stiefvater/" target="_blank" rel="noopener"
                         class="social-btn linkedin">
-                        <i class="fab fa-linkedin"></i> LinkedIn
+                        <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
                     </a>
-                    <a href="https://github.com/NielsGrrr" target="_blank" class="social-btn github">
-                        <i class="fab fa-github"></i> GitHub
+                    <a href="https://github.com/NielsGrrr" target="_blank" rel="noopener" class="social-btn github">
+                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
                     </a>
                 </div>
             </li>
