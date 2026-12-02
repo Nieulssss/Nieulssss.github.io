@@ -632,6 +632,11 @@ nav ul li button:hover::after {
     text-align: center;
 }
 
+#Portfolio select option {
+    background: var(--bg-secondary);
+    color: var(--text-main);
+}
+
 /* Grille Projets */
 #Portfolio ul {
     list-style: none;

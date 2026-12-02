@@ -200,6 +200,18 @@ nav.querySelectorAll('button').forEach(btn => {
 // Filtrer le portfolio par technologie
 const filterSelect = document.querySelector('#filter-tech');
 
+// Options du filtre générées à partir des technos des projets, avec le nombre de projets par techno
+function buildFilterOptions() {
+    const counts = new Map();
+    projects.flatMap(p => p.tech).forEach(tech => counts.set(tech, (counts.get(tech) || 0) + 1));
+    const sorted = [...counts].sort(([a], [b]) => a.localeCompare(b, 'fr', { sensitivity: 'base' }));
+    filterSelect.append(...sorted.map(([tech, n]) =>
+        el('option', { value: tech.toLowerCase(), textContent: `${tech} (${n})` })
+    ));
+}
+
+buildFilterOptions();
+
 function applyFilter() {
     const selectedTech = filterSelect.value.toLowerCase();
     document.querySelectorAll('#projects-list li').forEach(item => {
