@@ -4,6 +4,19 @@
 
 const projects = [
     {
+        title: 'AmongUsIA',
+        desc: {
+            fr: 'Jeu « qui est l\'espion ? » entre IA Ollama sur Raspberry Pi, communiquant en MQTT, avec une salle 3D pour les spectateurs',
+            en: '"Who is the spy?" game between Ollama AIs on Raspberry Pi, communicating over MQTT, with a 3D room for spectators'
+        },
+        date: { fr: 'Octobre - Novembre 2026', en: 'October - November 2026' },
+        type: 'iot',
+        tech: ['Python', 'Ollama', 'MQTT', 'Docker', 'Node.js', 'pytest', 'Raspberry Pi'],
+        context: 'univ',
+        state: 'done',
+        link: 'https://github.com/MaethanLeDev/AmongUsIA'
+    },
+    {
         title: { fr: 'Clone Twitter', en: 'Twitter Clone' },
         desc: { fr: 'Reproduction de l\'application Twitter', en: 'Twitter application replica' },
         date: { fr: 'Mai 2026', en: 'May 2026' },
@@ -135,7 +148,15 @@ const experiences = [
         location: 'Le Bourget-du-Lac (73)',
         date: { fr: 'Septembre 2026 - Aujourd\'hui', en: 'September 2026 - Present' },
         tasks: [
-            { fr: 'Développement web PHP et Vue.js', en: 'Web development with PHP and Vue.js' }
+            { fr: 'Développement web PHP et Vue.js', en: 'Web development with PHP and Vue.js' },
+            {
+                fr: 'Service de génération de PDF à partir de modèles Word (PHP, Gotenberg, Docker)',
+                en: 'PDF generation service from Word templates (PHP, Gotenberg, Docker)'
+            },
+            {
+                fr: 'Automatisation de formulaires WordPress avec Gravity Forms',
+                en: 'WordPress form automation with Gravity Forms'
+            }
         ]
     },
     {
@@ -157,6 +178,67 @@ const experiences = [
         tasks: [
             { fr: 'Création d\'un site vitrine en HTML, CSS et JS', en: 'Creation of a showcase website in HTML, CSS and JS' },
             { fr: 'Création d\'un logo', en: 'Logo creation' }
+        ]
+    }
+];
+
+// Compétences regroupées par catégorie. icon = classe Font Awesome ou Devicon.
+const skills = [
+    {
+        category: { fr: 'Langages', en: 'Languages' },
+        items: [
+            { name: 'Java', icon: 'fab fa-java' },
+            { name: 'C#', icon: 'devicon-csharp-plain' },
+            { name: 'Python', icon: 'fab fa-python' },
+            { name: 'PHP', icon: 'fab fa-php' },
+            { name: 'JavaScript', icon: 'fab fa-js' },
+            { name: 'TypeScript', icon: 'devicon-typescript-plain' },
+            { name: 'Swift', icon: 'fab fa-swift' }
+        ]
+    },
+    {
+        category: { fr: 'Frameworks & CMS', en: 'Frameworks & CMS' },
+        items: [
+            { name: 'Laravel', icon: 'devicon-laravel-plain' },
+            { name: 'Django', icon: 'devicon-django-plain' },
+            { name: 'FastAPI', icon: 'devicon-fastapi-plain' },
+            { name: 'Spring Boot', icon: 'devicon-spring-plain' },
+            { name: '.NET', icon: 'devicon-dot-net-plain' },
+            { name: 'React', icon: 'fab fa-react' },
+            { name: 'Vue.js', icon: 'fab fa-vuejs' },
+            { name: 'Node.js', icon: 'fab fa-node-js' },
+            { name: 'SwiftUI', icon: 'devicon-swift-plain' },
+            { name: 'WordPress', icon: 'fab fa-wordpress' },
+            { name: 'Gravity Forms', icon: 'fas fa-clipboard-list' }
+        ]
+    },
+    {
+        category: { fr: 'Bases de données', en: 'Databases' },
+        items: [
+            { name: 'PostgreSQL', icon: 'devicon-postgresql-plain' },
+            { name: 'MongoDB', icon: 'devicon-mongodb-plain' }
+        ]
+    },
+    {
+        category: { fr: 'DevOps & Cloud', en: 'DevOps & Cloud' },
+        items: [
+            { name: 'Docker', icon: 'fab fa-docker' },
+            { name: 'Kubernetes', icon: 'devicon-kubernetes-plain' },
+            { name: 'GitHub', icon: 'fab fa-github' },
+            { name: 'GitLab', icon: 'fab fa-gitlab' },
+            { name: 'CI/CD', icon: 'fas fa-sync-alt' },
+            { name: 'Azure', icon: 'devicon-azure-plain' },
+            { name: 'Gotenberg', icon: 'fas fa-file-pdf' },
+            { name: 'pytest', icon: 'devicon-pytest-plain' }
+        ]
+    },
+    {
+        category: { fr: 'IA', en: 'AI' },
+        items: [
+            { name: 'MCP', icon: 'fas fa-plug' },
+            { name: { fr: 'Agents IA', en: 'AI agents' }, icon: 'fas fa-robot' },
+            { name: 'Ollama', icon: 'fas fa-microchip' },
+            { name: { fr: 'Q-learning (apprentissage par renforcement)', en: 'Q-learning (reinforcement learning)' }, icon: 'fas fa-brain' }
         ]
     }
 ];

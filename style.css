@@ -556,57 +556,54 @@ nav ul li button:hover::after {
     display: block;
 }
 
-.skill-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 15px;
-    gap: 15px;
+#skills-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px 35px;
 }
 
-.skill-info {
+.skill-group h3 {
+    margin: 0 0 12px 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* Les badges sont un <ul> imbriqué : on annule le style des cartes de #Moi */
+#Moi .skill-badges {
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#Moi .skill-badges li {
+    display: inline-flex;
+    flex-direction: row;
     align-items: center;
-    gap: 10px;
-    width: 150px;
-    /* Largeur fixe pour l'alignement */
-    font-weight: 500;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+    backdrop-filter: none;
     color: var(--text-main);
+    font-size: 0.9em;
+    font-weight: 500;
 }
 
-.skill-info i {
-    font-size: 1.3em;
-    color: var(--accent);
-    width: 25px;
-    text-align: center;
-}
-
-.progress-bar {
-    flex-grow: 1;
-    height: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
-    overflow: hidden;
-    position: relative;
-}
-
-.progress {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 4px;
-    box-shadow: 0 0 10px var(--accent-glow);
-    width: 0;
-    /* Animation start */
-    transition: width 1s ease-out;
-}
-
-/* Hover effect on skill item */
-.skill-item:hover .skill-info {
+#Moi .skill-badges li:hover {
+    transform: none;
+    background: var(--accent-glow);
+    border-color: var(--accent);
     color: var(--accent);
 }
 
-.skill-item:hover .progress {
-    background: #ffb74d;
-    /* Lighter accent */
+#Moi .skill-badges i {
+    color: var(--accent);
+    font-size: 1.1em;
 }
 
 
@@ -1030,14 +1027,9 @@ footer {
         font-size: 2em;
     }
 
-    #Moi ul,
+    #Moi>ul,
     #Portfolio ul {
         grid-template-columns: 1fr;
-    }
-
-    #Moi li.skills p {
-        width: 100%;
-        box-sizing: border-box;
     }
 
     #Parcours ul {

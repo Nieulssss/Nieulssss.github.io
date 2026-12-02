@@ -180,6 +180,17 @@ function renderProjects(lang) {
     }));
 }
 
+function renderSkills(lang) {
+    const list = document.querySelector('#skills-list');
+    list.replaceChildren(...skills.map(group => el('div', { className: 'skill-group' }, [
+        el('h3', { textContent: tr(group.category, lang) }),
+        el('ul', { className: 'skill-badges' }, group.items.map(item => el('li', {}, [
+            el('i', { className: item.icon, ariaHidden: 'true' }),
+            tr(item.name, lang)
+        ])))
+    ])));
+}
+
 function renderExperiences(lang) {
     const list = document.querySelector('#experiences-list');
     list.replaceChildren(...experiences.map(x => el('li', {}, [
@@ -196,6 +207,7 @@ function changeLang(lang) {
     storage.set('preferredLang', lang);
     applyTranslations(lang);
     if (cvLink) cvLink.href = cvFiles[lang];
+    renderSkills(lang);
     renderProjects(lang);
     renderExperiences(lang);
     applyFilter();
@@ -265,24 +277,3 @@ changeLang(savedLang);
 
 if (langFRButton) langFRButton.addEventListener('click', () => changeLang('fr'));
 if (langENButton) langENButton.addEventListener('click', () => changeLang('en'));
-
-// Animation des barres de compétences au scroll
-const skillsSection = document.querySelector('.skills');
-const progressBars = document.querySelectorAll('.progress');
-
-const skillsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            progressBars.forEach(bar => {
-                const width = bar.getAttribute('data-width');
-                bar.style.width = width;
-            });
-            // On arrête d'observer une fois l'animation lancée
-            skillsObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.2 });
-
-if (skillsSection) {
-    skillsObserver.observe(skillsSection);
-}

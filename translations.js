@@ -60,7 +60,8 @@ const translations = {
         'passion_videogames': 'Jeux vidéo',
         'passion_travel': 'Voyages',
         'type_ios_app': 'Application iOS',
-        'type_api': 'API REST'
+        'type_api': 'API REST',
+        'type_iot': 'IoT / IA'
     },
     en: {
         'subtitle': 'Developer',
@@ -123,6 +124,7 @@ const translations = {
         'passion_videogames': 'Video Games',
         'passion_travel': 'Traveling',
         'type_ios_app': 'iOS Application',
-        'type_api': 'REST API'
+        'type_api': 'REST API',
+        'type_iot': 'IoT / AI'
     }
 };
