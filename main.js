@@ -75,28 +75,45 @@ headerObserver.observe(header);
 
 
 
-// Télécharger le CV
-const cvButton = document.querySelector('button#CV');
-cvButton.addEventListener('click', _ => {
-    if (document.documentElement.lang === 'en') {
-        window.open('CV/CV Niels-int.pdf', '_blank');
-    } else if (document.documentElement.lang === 'fr') {
-        window.open('CV/CV Niels-fr.pdf', '_blank');
-    }
-});
+// Lien du CV selon la langue
+const cvLink = document.querySelector('#CV');
+const cvFiles = { fr: 'CV/CV Niels-fr.pdf', en: 'CV/CV Niels-int.pdf' };
 
+// localStorage peut être indisponible (navigation privée, cookies bloqués)
+const storage = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { /* ignoré */ } }
+};
 
+// Valeurs calculées injectées dans les traductions ({age}, {year})
+function getAge(birth) {
+    const now = new Date();
+    const age = now.getFullYear() - birth.getFullYear();
+    const birthdayPassed = now.getMonth() > birth.getMonth()
+        || (now.getMonth() === birth.getMonth() && now.getDate() >= birth.getDate());
+    return birthdayPassed ? age : age - 1;
+}
+
+const placeholders = {
+    age: getAge(new Date(2004, 7, 8)),
+    year: new Date().getFullYear()
+};
 
 // Gérer le changement de langue
 const langFRButton = document.querySelector('#langFR');
 const langENButton = document.querySelector('#langEN');
 
+// Remplit l'élément sans innerHTML : seuls les <br> des traductions sont convertis en balises
+function setTranslatedText(node, text) {
+    const filled = text.replace(/\{(\w+)\}/g, (match, name) => placeholders[name] ?? match);
+    const parts = filled.split('<br>');
+    node.replaceChildren(...parts.flatMap((part, i) => (i ? [document.createElement('br'), part] : [part])));
+}
+
 function applyTranslations(lang) {
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.dataset.i18n;
-        if (translations[lang] && translations[lang][key]) {
-            el.innerHTML = translations[lang][key];
-        }
+    document.querySelectorAll('[data-i18n]').forEach(node => {
+        const text = translations[lang] && translations[lang][node.dataset.i18n];
+        if (text) setTranslatedText(node, text);
     });
 }
 
@@ -162,8 +179,9 @@ function renderExperiences(lang) {
 
 function changeLang(lang) {
     document.documentElement.lang = lang;
-    localStorage.setItem('preferredLang', lang);
+    storage.set('preferredLang', lang);
     applyTranslations(lang);
+    if (cvLink) cvLink.href = cvFiles[lang];
     renderProjects(lang);
     renderExperiences(lang);
     applyFilter();
@@ -189,7 +207,7 @@ if (hamburger) {
 }
 
 // Fermer le menu burger (mobile) quand on clique sur un lien
-nav.querySelectorAll('button').forEach(btn => {
+nav.querySelectorAll('ul button, ul a').forEach(btn => {
     btn.addEventListener('click', () => {
         if (nav.classList.contains('open')) {
             nav.classList.remove('open');
@@ -223,7 +241,7 @@ function applyFilter() {
 filterSelect.addEventListener('change', applyFilter);
 
 // Initialiser la langue au chargement
-const savedLang = localStorage.getItem('preferredLang') || 'fr';
+const savedLang = translations[storage.get('preferredLang')] ? storage.get('preferredLang') : 'fr';
 changeLang(savedLang);
 
 if (langFRButton) langFRButton.addEventListener('click', () => changeLang('fr'));

@@ -384,6 +384,13 @@ nav ul li button:hover::after {
 }
 
 #CV {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    font-family: 'Outfit', sans-serif;
+    text-decoration: none;
+    transition: var(--transition);
     border: 1px solid var(--accent) !important;
     border-radius: 5px;
     color: var(--accent) !important;
@@ -988,7 +995,8 @@ footer {
         padding: 10px;
     }
 
-    nav ul li button {
+    nav ul li button,
+    nav ul li #CV {
         padding: 5px 10px;
         font-size: 0.85em;
     }
