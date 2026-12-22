@@ -246,7 +246,7 @@ const projects = [
         tech: ['C#', 'WPF'],
         context: 'univ',
         state: 'archived',
-        img: 'img/moto.png',
+        img: 'img/moto.jpg',
         link: 'https://github.com/mathis-lanfroy/Jeu_Moto'
     },
     {
@@ -267,7 +267,7 @@ const projects = [
         tech: ['Java'],
         context: 'perso',
         state: 'archived',
-        img: 'img/launcher.png',
+        img: 'img/launcher.jpg',
         link: 'https://github.com/NielsGrrr/LauncherExalik'
     },
     {
